@@ -1,0 +1,9 @@
+<div style="max-width: 500px; margin: 50px auto; padding: 20px; border: 1px solid #e74c3c; border-radius: 10px; text-align: center;">
+    <h2 style="color: #e74c3c;">⚠️ ¿Estás segura?</h2>
+    <p>Vas a eliminar el informe: <strong>{{ informe.titulo }}</strong></p>
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" style="background: #e74c3c; color: white; padding: 10px 20px; border: none; cursor: pointer;">Sí, Eliminar</button>
+        <a href="{% url 'lista_informes' %}" style="margin-left: 10px;">Cancelar</a>
+    </form>
+</div>

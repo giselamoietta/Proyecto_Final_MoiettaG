@@ -1,0 +1,92 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Empresa X - Gestión de Informes</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 40px; background-color: #f8f9fa; color: #333; }
+        h1 { color: #2c3e50; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .informe-box { background: white; padding: 20px; margin-bottom: 20px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); border-left: 6px solid #3498db; }
+        .meta { color: #7f8c8d; font-size: 0.9em; margin-bottom: 10px; }
+        .contenido { background: #fefefe; padding: 10px; border: 1px solid #eee; border-radius: 5px; max-height: 100px; overflow: hidden; } /* Resumen corto */
+        .buscador { background: #e9ecef; padding: 20px; border-radius: 8px; margin-bottom: 20px; }
+        .titulo-link { text-decoration: none; color: #2c3e50; transition: color 0.3s; }
+        .titulo-link:hover { color: #3498db; }
+    </style>
+</head>
+<body>
+
+    <h1>📊 Listado de Informes Comerciales</h1>
+
+    <div style="margin-bottom: 20px;">
+    <a href="{% url 'crear_informe' %}" style="background: #27ae60; color: white; padding: 12px 24px; border-radius: 8px; text-decoration: none; font-weight: bold; display: inline-block;">
+        ➕ Nuevo Informe Comercial
+    </a>
+</div>
+
+    <div class="buscador">
+        <form method="GET">
+            <input type="text" name="buscar" placeholder="Buscar por título o zona..." 
+                   value="{{ request.GET.buscar }}" style="padding: 10px; width: 70%;">
+            <button type="submit" style="padding: 10px 20px; background: #3498db; color: white; border: none; cursor: pointer;">
+                🔍 Buscar
+            </button>
+            <a href="{% url 'lista_informes' %}" style="margin-left: 10px; color: #666;">Limpiar</a>
+        </form>
+    </div>
+
+    
+    {% for informe in informes %}
+
+ <div style="margin-top: 10px;">
+    <a href="{% url 'editar_informe' informe.id %}" style="color: #f39c12; text-decoration: none; font-weight: bold; margin-right: 15px;">✏️ Editar</a>
+    <a href="{% url 'eliminar_informe' informe.id %}" style="color: #e74c3c; text-decoration: none; font-weight: bold;">🗑️ Eliminar</a>
+
+ </div>
+        <div class="informe-box">
+           
+            <h2>
+                <a href="{% url 'detalle_informe' informe.id %}" class="titulo-link">
+                    {{ informe.titulo }}
+                </a>
+            </h2>
+            
+            <div class="meta">
+                <strong>📍 Zona:</strong> {{ informe.central }} | 
+                <strong>👤 Autor:</strong> {{ informe.autor.username }} | 
+                <strong>📅 Fecha:</strong> {{ informe.fecha_informe|date:"d/m/Y" }}
+            </div>
+            
+            <div class="contenido">
+                {{ informe.analisis_gestion|truncatewords_html:20|safe }}
+                <p><a href="{% url 'detalle_informe' informe.id %}">Ver más...</a></p>
+            </div>
+        </div>
+
+     
+    {% empty %}
+         <p>No se encontraron informes comerciales o la búsqueda no arrojó resultados.</p>
+
+    
+    {% endfor %}
+
+    <p><a href="/admin/">⬅️ Ir al Panel de Control</a></p>
+
+    <div style="text-align: right; padding: 10px; background: #2c3e50; color: white; margin-bottom: 20px;">
+    {% if user.is_authenticated %}
+        <span>Bienvenida, <strong>{{ user.username }}</strong></span> | 
+        <form action="{% url 'logout' %}" method="post" style="display: inline;">
+            {% csrf_token %}
+            <button type="submit" style="background: none; border: none; color: #3498db; cursor: pointer; font-weight: bold; text-decoration: underline;">
+                Cerrar Sesión
+            </button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}" style="color: white; text-decoration: none;">Iniciar Sesión</a>
+    {% endif %}
+</div>
+</body>
+</html>
