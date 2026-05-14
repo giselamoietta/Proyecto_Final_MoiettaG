@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar Perfil - Gestión Industrial</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .card { max-width: 600px; margin: auto; background: white; padding: 30px; border-radius: 15px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); }
+        h2 { color: #2c3e50; text-align: center; border-bottom: 2px solid #3498db; padding-bottom: 10px; }
+        .form-section { margin-bottom: 25px; padding: 15px; border: 1px solid #e1e8ed; border-radius: 8px; background-color: #fafcfd; }
+        h4 { margin-top: 0; color: #34495e; border-left: 4px solid #3498db; padding-left: 10px; }
+        p { margin-bottom: 15px; }
+        input[type="text"], input[type="email"], textarea, input[type="file"] { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+        .btn-group { display: flex; justify-content: space-between; align-items: center; margin-top: 20px; }
+        .btn-save { background-color: #27ae60; color: white; padding: 12px 30px; border: none; border-radius: 5px; cursor: pointer; font-size: 16px; font-weight: bold; transition: background 0.3s; }
+        .btn-save:hover { background-color: #219150; }
+        .btn-cancel { color: #e74c3c; text-decoration: none; font-weight: bold; }
+        .password-section { text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px dashed #cbd5e0; }
+        .btn-password { background-color: #34495e; color: white; padding: 8px 15px; text-decoration: none; border-radius: 5px; font-size: 14px; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Actualizar mi Perfil</h2>
+    
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        
+        <div class="form-section">
+            <h4>Datos Personales</h4>
+            {{ user_form.as_p }}
+        </div>
+
+        <div class="form-section">
+            <h4>Imagen y Biografía</h4>
+            {{ perfil_form.as_p }}
+        </div>
+
+        <div class="btn-group">
+            <button type="submit" class="btn-save">Guardar Cambios</button>
+            <a href="{% url 'inicio' %}" class="btn-cancel">Cancelar</a>
+        </div>
+    </form>
+
+    <div class="password-section">
+        <p style="color: #7f8c8d; font-size: 14px;">¿Necesitás proteger tu cuenta?</p>
+        <a href="{% url 'password_change' %}" class="btn-password">Cambiar Contraseña</a>
+    </div>
+</div>
+
+</body>
+</html>

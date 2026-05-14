@@ -1,0 +1,15 @@
+<div style="max-width: 500px; margin: 50px auto; padding: 20px; border: 1px solid #e74c3c; border-radius: 8px; font-family: Arial, sans-serif;">
+    <h2 style="color: #e74c3c;">⚠️ Confirmar eliminación</h2>
+    
+    <p>
+    
+    <form method="POST">
+        {% csrf_token %}
+        <button type="submit" style="background: #e74c3c; color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer;">
+            Sí, eliminar definitivamente
+        </button>
+        <a href="{% url 'lista_informes' %}" style="margin-left: 15px; color: #7f8c8d; text-decoration: none;">
+            No, volver atrás
+        </a>
+    </form>
+</div>
